@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  :root {
+    /* Sky-blue liquid glass palette */
+    --background: oklch(0.52 0.17 222);
+    --foreground: oklch(0.98 0.005 220);
+    --card: oklch(1 0 0 / 0.11);
+    --card-foreground: oklch(0.98 0.005 220);
+    --popover: oklch(0.22 0.09 230 / 0.92);
+    --popover-foreground: oklch(0.98 0.005 220);
+    --primary: oklch(0.98 0.005 220);
+    --primary-foreground: oklch(0.25 0.12 230);
+    --secondary: oklch(1 0 0 / 0.15);
+    --secondary-foreground: oklch(0.98 0.005 220);
+    --muted: oklch(1 0 0 / 0.08);
+    --muted-foreground: oklch(0.88 0.04 220);
+    --accent: oklch(1 0 0 / 0.18);
+    --accent-foreground: oklch(0.98 0.005 220);
+    --destructive: oklch(0.65 0.22 22);
+    --border: oklch(1 0 0 / 0.22);
+    --input: oklch(1 0 0 / 0.12);
+    --ring: oklch(0.88 0.04 220);
+    --radius: 0.75rem;
+  }
+
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+
+  body {
+    background: linear-gradient(
+      145deg,
+      #7dd3fc 0%,
+      #38bdf8 18%,
+      #0ea5e9 42%,
+      #0284c7 68%,
+      #075985 100%
+    );
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--foreground);
+    font-family: system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ─── Liquid-glass utilities ─────────────────────────────────────── */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.13);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 8px 32px rgba(0, 60, 130, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+
+  .glass-heavy {
+    background: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+      0 12px 48px rgba(0, 60, 130, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.11);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: white;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.52);
+  }
+
+  .glass-input:focus {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+    outline: none;
+  }
+}
+
+/* ─── Dark Glass Theme ───────────────────────────────────────────── */
+/* Applied by toggling .dark-glass on <html> via JS */
+
+.dark-glass {
+  --foreground: oklch(0.92 0.06 213);
+  --card: oklch(0.14 0.07 235 / 0.58);
+  --card-foreground: oklch(0.90 0.08 213);
+  --popover: oklch(0.12 0.07 235 / 0.94);
+  --popover-foreground: oklch(0.90 0.08 213);
+  --primary: oklch(0.72 0.16 212);
+  --primary-foreground: oklch(0.10 0.05 235);
+  --secondary: oklch(0.16 0.07 235 / 0.80);
+  --secondary-foreground: oklch(0.90 0.08 213);
+  --muted: oklch(0.14 0.05 235 / 0.70);
+  --muted-foreground: oklch(0.65 0.12 213);
+  --accent: oklch(0.20 0.08 235 / 0.85);
+  --accent-foreground: oklch(0.88 0.10 213);
+  --border: oklch(0.58 0.14 213 / 0.24);
+  --input: oklch(0.14 0.07 235 / 0.70);
+  --ring: oklch(0.65 0.16 213);
+}
+
+.dark-glass body {
+  background: linear-gradient(
+    145deg,
+    #020b18 0%,
+    #051524 22%,
+    #071c38 52%,
+    #040d1f 78%,
+    #020810 100%
+  );
+  background-attachment: fixed;
+}
+
+/* Dark glass utility overrides */
+.dark-glass .glass {
+  background: rgba(7, 20, 48, 0.68);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(125, 211, 252, 0.1);
+}
+
+.dark-glass .glass-heavy {
+  background: rgba(5, 15, 38, 0.80);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  box-shadow:
+    0 12px 48px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(125, 211, 252, 0.14);
+}
+
+.dark-glass .glass-input {
+  background: rgba(7, 20, 48, 0.65);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  color: #bae6fd;
+}
+
+.dark-glass .glass-input::placeholder {
+  color: rgba(125, 211, 252, 0.42);
+}
+
+.dark-glass .glass-input:focus {
+  background: rgba(8, 24, 56, 0.80);
+  border-color: rgba(125, 211, 252, 0.50);
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.10);
+  outline: none;
+}
+
+/* Dark navbar */
+.dark-glass header {
+  background-color: rgba(5, 15, 40, 0.82);
+  border-bottom-color: rgba(125, 211, 252, 0.18);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+}
+
+.dark-glass header nav {
+  background-color: rgba(5, 15, 40, 0.90);
+  border-top-color: rgba(125, 211, 252, 0.18);
+}
+
+/* Dark card overrides — sky-blue borders and glows */
+.dark-glass .rounded-xl.border {
+  border-color: rgba(125, 211, 252, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(125, 211, 252, 0.1);
+}
+
+.dark-glass .rounded-xl.border:hover {
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(125, 211, 252, 0.1),
+    inset 0 1px 0 rgba(125, 211, 252, 0.15);
+}
+
+/* Transition the body background smoothly on theme switch */
+body {
+  transition: background 0.4s ease;
+}
